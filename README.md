@@ -1,41 +1,27 @@
-# FlipPlay · Demo Modul 6
+# FlipPlay
 
-Frontend HTML dan JavaScript di [src/demo/](src/demo/) memakai API Laravel 13 dari Modul 5 di [backend/](backend/). Jalankan perintah PowerShell dari folder yang berisi README ini. Gunakan PHP 8.3 atau lebih baru dengan PDO MySQL dan Fileinfo, Composer, serta MySQL aktif. Untuk komputer baru, ikuti [instalasi pertama](#instalasi-pertama-di-komputer-lain) terlebih dahulu.
+FlipPlay adalah aplikasi web untuk menjelajahi katalog anime, drama, manga, dan novel ringan. Pengunjung bisa melihat katalog tanpa masuk. Pengguna terdaftar dapat mengelola koleksi pribadi lewat API. Kreator dapat menambahkan judul, mengunggah sampul, dan menghapus konten melalui Creator Studio.
 
-Templat konfigurasi Laravel berada di [backend/.env.example](backend/.env.example). File lokal `backend/.env` berisi kunci aplikasi dan konfigurasi database. Jangan sertakan file lokal itu saat mengumpulkan proyek. Frontend menggunakan konstanta `API_URL` di [src/demo/demo.js](src/demo/demo.js) dan tidak membutuhkan file `.env` kedua.
+Antarmuka [HTML, CSS, dan JavaScript](src/demo/) mengambil data dari [REST API Laravel 13](backend/routes/api.php). Instalasi lokal menggunakan MySQL. API memeriksa identitas pengguna dengan JWT dan membatasi akses berdasarkan peran.
 
-## Menjalankan proyek yang sudah terpasang
+[Instalasi](#instalasi-dan-konfigurasi) · [Jalankan aplikasi](#menjalankan-aplikasi) · [Akun demo](#akun-demo-lokal) · [Panduan fitur](#fitur-dan-cara-penggunaan) · [Endpoint API](#endpoint-api) · [Postman](#postman-collection)
 
-Terminal pertama untuk API. Jika batas unggahan PHP sudah memadai, cukup jalankan perintah berikut.
+## Instalasi dan konfigurasi
 
-```powershell
-Set-Location backend
-php artisan serve
-```
+Siapkan Git, PHP 8.3 atau lebih baru dengan ekstensi PDO MySQL dan Fileinfo, Composer, serta server MySQL yang aktif. Contoh perintah menggunakan PowerShell. CSS sudah tersedia di `src/output.css`.
 
-Jika PHP membatasi unggahan di bawah 10 MB, gunakan perintah alternatif berikut dari folder utama sebagai pengganti perintah di atas. Batas ini hanya berlaku untuk proses server tersebut.
+### 1. Unduh proyek
 
 ```powershell
-Set-Location backend/public
-php -d upload_max_filesize=10M -d post_max_size=12M -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+git clone https://github.com/ExclNyx/FlipPlay.git
+Set-Location FlipPlay
 ```
 
-Terminal kedua untuk frontend. CSS FlipPlay sudah tersedia di `src/output.css`.
+Jika sudah memiliki proyek, buka PowerShell di folder utama yang berisi `backend`, `src`, dan `postman`.
 
-```powershell
-php -S 127.0.0.1:5500 -t src
-```
+### 2. Siapkan database dan Laravel
 
-Buka [katalog FlipPlay](http://127.0.0.1:5500/demo/) atau [Creator Studio](http://127.0.0.1:5500/demo/studio.html) jika memakai perintah PHP di atas. Biarkan kedua terminal terbuka. Gunakan host dan port frontend yang sama selama pengujian agar browser memakai penyimpanan sesi yang sama.
-
-Jika memakai **Live Server** dari folder utama, lewati perintah frontend dan buka [katalog](http://127.0.0.1:5500/src/demo/) atau [Creator Studio](http://127.0.0.1:5500/src/demo/studio.html). Jika unggahan memicu muat ulang otomatis, hentikan Live Server dan gunakan server PHP dengan `-t src` agar perubahan di folder backend tidak memuat ulang halaman.
-
-Alamat API diatur sekali di `src/demo/demo.js` melalui `API_URL`. Jika alamat backend berubah, sesuaikan juga `APP_URL` di `backend/.env` tanpa akhiran `/api` untuk URL sampul.
-
-## Instalasi pertama di komputer lain
-
-1. Buat database MySQL kosong bernama `demo`. Gunakan nama lain jika nama tersebut sudah dipakai.
-2. Jalankan perintah berikut dari folder Demo.
+Buat database kosong bernama `demo` melalui phpMyAdmin atau klien MySQL. Jika nama tersebut sudah digunakan, pilih nama baru agar data lama tetap aman.
 
 ```powershell
 Set-Location backend
@@ -43,25 +29,110 @@ composer install
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-3. Sesuaikan `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `backend/.env`. Jalankan perintah berikut hanya untuk instalasi baru dengan kunci kosong dan database baru.
+Buka `backend/.env` yang dibuat dari [templat konfigurasi](backend/.env.example). Sesuaikan nama database, pengguna, dan kata sandi dengan MySQL lokal.
+
+```dotenv
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=demo
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Biarkan `DB_PASSWORD` kosong hanya jika akun MySQL lokal tidak memakai kata sandi. Simpan `.env` di komputer sendiri.
+
+### 3. Inisialisasi instalasi baru
+
+Jalankan di folder `backend` untuk membuat kunci aplikasi dan JWT, membuat tabel, mengisi data contoh, serta membuka akses ke sampul.
 
 ```powershell
 php artisan key:generate
 php artisan jwt:secret
 php artisan migrate --seed
 php artisan storage:link
+Set-Location ..
 ```
 
-4. Kembali ke folder Demo dan jalankan kedua server seperti di atas. Pastikan `backend/public/storage` mengarah ke `backend/storage/app/public` di komputer tersebut.
+Untuk menjalankan ulang aplikasi yang sudah terpasang, langsung ikuti bagian berikut. Pertahankan kunci dan database yang sudah ada.
 
-## Akun demo
+## Menjalankan aplikasi
+
+Buka dua terminal PowerShell di folder utama proyek. Biarkan keduanya aktif selama memakai FlipPlay.
+
+**Terminal 1 — API Laravel**
+
+```powershell
+Set-Location backend
+php artisan serve
+```
+
+Buka [daftar media dalam format JSON](http://127.0.0.1:8000/api/media) untuk memeriksa koneksi API dan database.
+
+**Terminal 2 — Frontend**
+
+```powershell
+php -S 127.0.0.1:5500 -t src
+```
+
+Buka [katalog FlipPlay](http://127.0.0.1:5500/demo/). Jika instalasi berhasil, halaman menampilkan judul dari database. Gunakan alamat yang sama selama pengujian agar sesi login tetap terbaca.
+
+Alamat API diatur melalui `API_URL` di [demo.js](src/demo/demo.js). Jika port API berubah, sesuaikan juga `APP_URL` di `backend/.env` tanpa akhiran `/api` untuk URL sampul.
+
+<details>
+<summary>Alternatif Live Server dan pengaturan unggahan</summary>
+
+Jika memakai Live Server dari folder utama, lewati terminal kedua dan buka [katalog Live Server](http://127.0.0.1:5500/src/demo/). Jika unggahan memicu muat ulang halaman, gunakan server PHP di atas.
+
+Jika PHP membatasi unggahan di bawah 10 MB, hentikan server API. Jalankan perintah berikut dari folder utama sebagai pengganti perintah terminal pertama.
+
+```powershell
+Set-Location backend/public
+php -d upload_max_filesize=10M -d post_max_size=12M -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+```
+
+</details>
+
+## Akun demo lokal
+
+Akun berikut tersedia setelah menjalankan seeder pada database baru.
 
 | Role | Email | Kata sandi |
 | --- | --- | --- |
 | user | aldi@flipplay.test | password |
 | creator | creator@demo.test | password |
 
-## Alur pengujian
+## Fitur dan cara penggunaan
+
+### Melalui website
+
+| Fitur | Siapa yang bisa memakai | Cara menggunakan |
+| --- | --- | --- |
+| Katalog | Semua pengunjung | Buka halaman utama. Judul terbaru muncul paling atas. Kartu menampilkan jenis, judul, genre, dan sampul atau inisial. |
+| Registrasi | Pengunjung | Pilih **Masuk**, lalu **Daftar**. Isi nama, email unik, dan kata sandi minimal 8 karakter. Akun baru mendapat peran `user`. |
+| Login | User dan creator | Pilih **Masuk**, masukkan email dan kata sandi, lalu kirim formulir. Aplikasi menyimpan token dan peran di browser. |
+| Akses Creator Studio | Creator | Masuk dengan akun creator, lalu pilih **Creator Studio**. Jika pengunjung atau user membuka [Studio](http://127.0.0.1:5500/demo/studio.html) langsung, aplikasi mengalihkan mereka ke login. |
+| Tambah konten | Creator | Di Studio, isi judul unik, pilih jenis, dan isi genre. Klik **Tambahkan ke katalog**. Judul baru muncul di halaman utama. |
+| Unggah sampul | Creator | Sebelum mengirim formulir, pilih berkas JPG, PNG, atau WebP hingga 10 MB di kolom **Sampul**. Periksa gambarnya di katalog. |
+| Validasi formulir | Creator | Kirim formulir kosong atau gunakan judul yang sudah ada. Perbaiki kolom yang ditandai, lalu kirim kembali. |
+| Hapus konten | Creator | Buka Studio, pilih **Hapus** pada judul uji, lalu konfirmasi. Judul dan berkas sampul yang diunggah ikut terhapus. |
+| Logout | User dan creator | Pilih **Keluar**. API membatalkan token dan aplikasi menghapus sesi di browser. |
+
+### Melalui API di Postman
+
+Gunakan alamat dasar `http://127.0.0.1:8000/api`. Untuk rute yang memerlukan login, kirim `POST /auth/login` dengan email dan kata sandi. Salin nilai `token` dari respons ke **Authorization** dengan tipe **Bearer Token**. Ganti `{user}` dengan ID akun sendiri dan `{id}` atau `{media}` dengan ID media dari katalog.
+
+| Fitur | Akses | Cara menggunakan |
+| --- | --- | --- |
+| Pencarian, filter, dan halaman | Publik | Coba [pencarian judul Solo](http://127.0.0.1:8000/api/media?search=solo) atau `GET /media?type=manga&page=1`. |
+| Detail media | Publik | Kirim `GET /media/{id}` untuk melihat deskripsi, tahun rilis, dan URL sampul jika tersedia. |
+| Profil | User dan creator | Kirim `GET /auth/me` untuk melihat ID dan peran akun aktif. |
+| Koleksi pribadi | Pemilik akun | Kirim `POST /users/{user}/collection` dengan JSON `{"media_id": 1}` untuk menambahkan media ID 1. Periksa melalui `GET /users/{user}/collection`. Gunakan `DELETE /users/{user}/collection/{media}` untuk mengeluarkannya dari koleksi. |
+| Edit konten | Creator | Kirim `PATCH /creator/media/{id}` dengan JSON `{"genre": "Fantasi"}` pada judul uji. Periksa perubahan melalui `GET /creator/media/{id}`. |
+| Data pengguna | Creator | Kirim `GET /users` untuk melihat daftar pengguna atau `GET /users/{user}` untuk detail satu akun. |
+
+## Pengujian melalui browser
 
 1. Pilih **Masuk** lalu **Daftar**. Login dengan akun baru. Role awal adalah `user`. Menu Creator Studio tersembunyi. Membuka `studio.html` langsung dari folder yang sama akan mengalihkan pengguna ke login.
 2. Masuk sebagai creator dan buka Creator Studio. Kirim form kosong untuk memeriksa pesan per kolom. Isi judul unik, jenis dan genre. Pilih sampul JPG, PNG atau WebP maksimal 10 MB. Form mengirim `FormData` dengan field `cover_file`. Selama permintaan berjalan, perhatikan indikator proses dan tombol kirim yang dinonaktifkan.
@@ -69,14 +140,14 @@ php artisan storage:link
 4. Di studio, hapus `token` dari Local Storage melalui DevTools, lalu kirim form. Respons 401 mengarahkan ke login dengan pesan sesi berakhir. Respons 403 menampilkan pesan akses ditolak.
 5. Login kembali, lalu pilih **Keluar**. API membatalkan token dan frontend menghapus `token` serta `role`. Coba buka kembali studio. Cek tab Network untuk melihat `POST /api/auth/logout` dan header Bearer pada request terproteksi. Jangan bagikan isi token.
 
-## Letak implementasi Demo
+## Lokasi kode fitur
 
 | Ketentuan | Lokasi |
 | --- | --- |
 | Registrasi dan login | [register.html](src/demo/register.html), [login.html](src/demo/login.html) dan `form.onsubmit` |
 | Penyimpanan JWT dan role, header Bearer, logout | [demo.js](src/demo/demo.js) pada `form.onsubmit`, `apiFetch`, `logout.onclick` dan `clearSession` |
 | Menu, pembatasan halaman serta 401 dan 403 | `checkRole`, `init`, `apiFetch` dan [middleware Laravel](backend/app/Http/Middleware/CheckRole.php) |
-| Katalog, tambah dan hapus | [index.html](src/demo/index.html), [studio.html](src/demo/studio.html), `loadCatalog` dan `mediaCard`. Antarmuka memilih aksi hapus sesuai opsi modul. |
+| Katalog, tambah dan hapus | [index.html](src/demo/index.html), [studio.html](src/demo/studio.html), `loadCatalog` dan `mediaCard`. Perubahan data dilakukan lewat API. |
 | Upload dan penayangan sampul | `FormData` dan `cover_file_url` dari [MediaResource](backend/app/Http/Resources/MediaResource.php). Data awal tanpa sampul menampilkan inisial. |
 | Proses dan pesan kesalahan | `runAction`, `loadCatalog`, `checkRole`, `apiFetch` serta kolom pesan di setiap form |
 | Konfigurasi dan dokumentasi | `API_URL`, [templat environment](backend/.env.example), tabel endpoint dan koleksi Postman di bawah |
@@ -113,7 +184,7 @@ Impor [FlipPlay-Modul-6.postman_collection.json](postman/FlipPlay-Modul-6.postma
 3. Jalankan semua folder sesuai urutan. Request login menyimpan JWT dan ID secara otomatis. Request 12 menyimpan ID media baru dan URL gambar untuk request berikutnya. Jangan mengisi ID media lama secara manual.
 4. Periksa hasil tes. Respons 401 untuk token hilang atau dibatalkan, 403 untuk role user di Studio, 422 untuk form tidak valid dan 404 setelah penghapusan merupakan hasil yang diharapkan.
 
-Alternatif melalui Postman CLI dari folder utama dengan backend aktif:
+Untuk menjalankan koleksi melalui Postman CLI, buka terminal di folder utama saat backend aktif.
 
 ```powershell
 postman collection run postman/FlipPlay-Modul-6.postman_collection.json --working-dir . --no-report-events
