@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar · FlipPlay</title>
+  <link rel="stylesheet" href="../output.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body id="register">
+<header>
+  <nav>
+    <a class="brand" href="./">Flip<span>Play</span></a>
+    <a href="./">Katalog</a>
+    <button id="logout" hidden>Keluar</button>
+  </nav>
+</header>
+<main>
+  <h1>Buat akun</h1>
+  <p role="status"></p>
+  <form novalidate>
+    <label>Nama
+      <input name="name" autocomplete="name" required>
+      <small id="name-error"></small>
+    </label>
+    <label>Email
+      <input name="email" type="email" autocomplete="email" required>
+      <small id="email-error"></small>
+    </label>
+    <label>Kata sandi
+      <input name="password" type="password" autocomplete="new-password" aria-describedby="password-hint password-error" required>
+      <span id="password-hint">Minimal 8 karakter</span>
+      <small id="password-error"></small>
+    </label>
+    <button>Daftar</button>
+    <p>Sudah punya akun? <a href="login.html">Masuk</a></p>
+  </form>
+</main>
+</body>
+</html>

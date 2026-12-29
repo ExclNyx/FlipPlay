@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+vendor/
+node_modules/
+*.zip
+*.sqlite*
+*.log
+/composer-setup.php
+/flipplay-modul-6/
+/.postman/
+/postman/globals/
+/postman/collections/
+/postman/environments/
+/.vscode/
+/.idea/

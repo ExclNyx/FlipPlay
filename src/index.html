@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>FlipPlay — One Place for Every Story</title>
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="./output.css" />
+    <script src="./script.js" defer></script>
+  </head>
+
+  <body class="bg-white-soft text-navy">
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 border-b bg-white-soft">
+      <nav class="mx-auto max-w-6xl px-5 py-4 sm:px-8">
+        <!-- Bagian utama navbar -->
+        <div class="flex items-center justify-between gap-4">
+          <!-- Logo -->
+          <a href="#home" class="text-2xl font-bold">
+            Flip<span class="text-teal">Play</span>
+          </a>
+
+          <!-- Menu desktop dan tablet -->
+          <div
+            id="desktop-menu"
+            class="hidden flex-1 items-center justify-center gap-6 md:flex"
+          >
+            <a href="#discover" class="text-sm font-medium hover:text-teal">
+              Discover
+            </a>
+
+            <a href="#categories" class="text-sm font-medium hover:text-teal">
+              Categories
+            </a>
+
+            <a href="#about" class="text-sm font-medium hover:text-teal">
+              About
+            </a>
+          </div>
+
+          <!-- Tombol Get Started untuk desktop dan tablet -->
+          <a
+            href="#contact"
+            class="hidden rounded-full bg-navy px-5 py-3 text-sm font-bold text-white-soft hover:bg-teal md:inline-flex"
+          >
+            Get Started
+          </a>
+
+          <!-- Tombol hamburger untuk mobile saja -->
+          <button
+            id="menu-button"
+            type="button"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            class="rounded-lg border px-4 py-2 text-sm font-semibold md:hidden"
+          >
+            Menu ☰
+          </button>
+        </div>
+
+        <!-- Dropdown menu khusus mobile -->
+        <div
+          id="mobile-menu"
+          class="mt-4 hidden flex-col gap-2 border-t pt-4 md:hidden"
+        >
+          <a
+            href="#discover"
+            class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-beige"
+          >
+            Discover
+          </a>
+
+          <a
+            href="#categories"
+            class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-beige"
+          >
+            Categories
+          </a>
+
+          <a
+            href="#about"
+            class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-beige"
+          >
+            About
+          </a>
+
+          <a
+            href="#contact"
+            class="mt-2 w-fit rounded-full bg-navy px-5 py-3 text-sm font-bold text-white-soft hover:bg-teal"
+          >
+            Get Started
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO / LANDING PAGE -->
+      <section id="home" class="bg-beige">
+        <div
+          class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-20"
+        >
+          <!-- Left Content -->
+          <div class="flex flex-col justify-center">
+            <p class="mb-4 text-sm font-bold uppercase text-teal">
+              Digital Entertainment
+            </p>
+
+            <h1 class="text-5xl font-bold leading-tight sm:text-6xl">
+              Every story
+              <span class="text-teal"> you love </span>
+              in one place.
+            </h1>
+
+            <p class="mt-6 max-w-xl text-base leading-7">
+              FlipPlay menggabungkan anime, drama, manga, dan light novel dalam
+              satu pengalaman hiburan digital yang sederhana.
+            </p>
+
+            <!-- Hero Buttons -->
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a
+                href="#discover"
+                class="rounded-full bg-navy px-6 py-3 font-bold text-white-soft hover:bg-teal"
+              >
+                Explore FlipPlay
+              </a>
+
+              <a
+                href="#categories"
+                class="px-3 py-3 font-semibold hover:text-teal"
+              >
+                Browse categories
+              </a>
+            </div>
+
+            <!-- Quick Information -->
+            <div class="mt-10 grid grid-cols-3 border-t pt-6">
+              <div>
+                <p class="text-2xl font-bold">04</p>
+
+                <p class="mt-1 text-sm">Content types</p>
+              </div>
+
+              <div class="border-l pl-4 sm:pl-5">
+                <p class="text-2xl font-bold">01</p>
+
+                <p class="mt-1 text-sm">Platform</p>
+              </div>
+
+              <div class="border-l pl-4 sm:pl-5">
+                <p class="text-2xl font-bold">24/7</p>
+
+                <p class="mt-1 text-sm">Entertainment</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Content -->
+          <div class="flex flex-col justify-center">
+            <div class="mb-4 flex items-center justify-between">
+              <p class="text-sm font-bold uppercase text-teal">Featured now</p>
+
+              <span class="text-sm"> 01 / 04 </span>
+            </div>
+
+            <!-- Featured Card -->
+            <article
+              class="flex flex-col justify-between rounded-2xl bg-sky p-6 sm:p-8"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <span
+                    class="rounded-full bg-navy px-3 py-2 text-xs font-bold text-white-soft"
+                  >
+                    Featured Story
+                  </span>
+
+                  <span class="text-sm font-bold"> 01 </span>
+                </div>
+
+                <div
+                  class="mt-6 flex flex-wrap gap-3 text-xs font-bold uppercase text-teal"
+                >
+                  <span>Anime</span>
+                  <span>•</span>
+                  <span>Featured Pick</span>
+                  <span>•</span>
+                  <span>Watch</span>
+                </div>
+              </div>
+
+              <div class="mt-12">
+                <p class="text-sm font-bold uppercase text-teal">
+                  Tonight's pick
+                </p>
+
+                <h2 class="mt-3 text-4xl font-bold leading-tight sm:text-5xl">
+                  Find your
+                  <span class="italic"> next </span>
+                  obsession.
+                </h2>
+
+                <p class="mt-5 max-w-lg text-sm leading-6">
+                  Temukan cerita yang membuat kamu ingin menonton satu episode
+                  lagi, membaca satu chapter lagi.
+                </p>
+              </div>
+
+              <div
+                class="mt-8 flex flex-col gap-4 border-t pt-5 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div>
+                  <p class="text-xs font-bold uppercase">Experience</p>
+
+                  <p class="mt-1 text-sm">Watch / Read / Repeat</p>
+                </div>
+
+                <a
+                  href="#categories"
+                  class="w-fit rounded-full bg-navy px-5 py-3 text-sm font-bold text-white-soft hover:bg-teal"
+                >
+                  Explore →
+                </a>
+              </div>
+            </article>
+
+            <!-- Small Cards -->
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <article class="rounded-xl bg-teal p-5 text-white-soft">
+                <div class="flex items-start justify-between">
+                  <p class="text-xs font-bold uppercase">Read</p>
+
+                  <span class="text-xs"> 03 </span>
+                </div>
+
+                <div class="mt-6">
+                  <h3 class="text-2xl font-bold">Manga</h3>
+
+                  <p class="mt-2 text-sm">Chapter baru menunggu.</p>
+                </div>
+              </article>
+
+              <article class="rounded-xl bg-white-soft p-5">
+                <div class="flex items-start justify-between">
+                  <p class="text-xs font-bold uppercase">Read</p>
+
+                  <span class="text-xs"> 04 </span>
+                </div>
+
+                <div class="mt-6">
+                  <h3 class="text-2xl font-bold">Light Novel</h3>
+
+                  <p class="mt-2 text-sm">Cerita lebih dalam.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISCOVER -->
+      <section id="discover" class="bg-white-soft">
+        <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <div class="max-w-2xl">
+            <p class="text-sm font-bold uppercase text-teal">
+              Discover FlipPlay
+            </p>
+
+            <h2 class="mt-4 text-4xl font-bold leading-tight sm:text-5xl">
+              One platform,
+              <span class="text-teal"> many worlds. </span>
+            </h2>
+
+            <p class="mt-5 text-base leading-7">
+              Temukan berbagai cara untuk menikmati cerita favoritmu, dari layar
+              sampai halaman.
+            </p>
+          </div>
+
+          <!-- Discover Cards -->
+          <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <!-- Anime -->
+            <article class="overflow-hidden rounded-2xl border bg-beige">
+              <div class="flex h-48 flex-col justify-end bg-navy p-6">
+                <p class="text-sm font-bold uppercase text-sky">01 / Watch</p>
+
+                <h3 class="mt-2 text-4xl font-bold text-white-soft">Anime</h3>
+              </div>
+
+              <div class="p-6">
+                <p class="text-sm leading-6">
+                  Dari episode pertama sampai season terakhir, semua cerita
+                  tetap dekat denganmu.
+                </p>
+                <!-- 
+                <a
+                  href="./api.html"
+                  class="mt-5 inline-block font-bold text-teal hover:text-navy"
+                >
+                  Explore anime →
+                </a> -->
+              </div>
+            </article>
+
+            <!-- Drama -->
+            <article class="overflow-hidden rounded-2xl border bg-sky">
+              <div class="flex h-48 flex-col justify-end bg-teal p-6">
+                <p class="text-sm font-bold uppercase text-white-soft">
+                  02 / Watch
+                </p>
+
+                <h3 class="mt-2 text-4xl font-bold text-white-soft">Drama</h3>
+              </div>
+
+              <div class="p-6">
+                <p class="text-sm leading-6">
+                  Cerita episodik yang membuat kamu ingin terus melihat apa yang
+                  terjadi berikutnya.
+                </p>
+
+                <!-- <a
+                  href="./api.html"
+                  class="mt-5 inline-block font-bold text-teal hover:text-navy"
+                >
+                  Explore drama →
+                </a> -->
+              </div>
+            </article>
+
+            <!-- Manga -->
+            <article class="overflow-hidden rounded-2xl border bg-navy">
+              <div class="flex h-48 flex-col justify-end bg-beige p-6">
+                <p class="text-sm font-bold uppercase text-teal">03 / Read</p>
+
+                <h3 class="mt-2 text-4xl font-bold text-navy">Manga</h3>
+              </div>
+
+              <div class="p-6 text-white-soft">
+                <p class="text-sm leading-6">
+                  Baca chapter favoritmu dengan pengalaman digital reading yang
+                  sederhana.
+                </p>
+
+                <a
+                  href="./api.html"
+                  class="mt-5 inline-block font-bold text-teal hover:text-navy"
+                >
+                  Explore manga →
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Categories -->
+      <section id="categories" class="bg-sky">
+        <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <!-- Category Heading -->
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div>
+              <p class="text-sm font-bold uppercase text-teal">Content</p>
+
+              <h2
+                class="mt-3 max-w-md text-4xl font-bold leading-tight sm:text-5xl"
+              >
+                Something for every mood.
+              </h2>
+            </div>
+
+            <p class="max-w-lg text-base leading-7">
+              Mau menonton atau membaca? Pilih cerita yang paling cocok dengan
+              suasana kamu hari ini.
+            </p>
+          </div>
+
+          <!-- Category Cards -->
+          <div
+            class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            <!-- Anime -->
+            <article class="rounded-2xl bg-white-soft p-6">
+              <div class="flex items-start justify-between">
+                <span class="text-sm font-bold text-teal"> 01 </span>
+
+                <span class="text-xs"> WATCH </span>
+              </div>
+
+              <div class="mt-12">
+                <h3 class="text-3xl font-bold">Anime</h3>
+
+                <p class="mt-3 text-sm leading-6">
+                  Series, seasons, dan episode favorit untuk menemani waktu
+                  luangmu.
+                </p>
+              </div>
+            </article>
+
+            <!-- Drama -->
+            <article class="rounded-2xl bg-navy p-6 text-white-soft">
+              <div class="flex items-start justify-between">
+                <span class="text-sm font-bold text-sky"> 02 </span>
+
+                <span class="text-xs"> WATCH </span>
+              </div>
+
+              <div class="mt-12">
+                <h3 class="text-3xl font-bold">Drama</h3>
+
+                <p class="mt-3 text-sm leading-6">
+                  Cerita episodik untuk saat kamu ingin benar-benar tenggelam di
+                  dalam cerita.
+                </p>
+              </div>
+            </article>
+
+            <!-- Manga -->
+            <article class="rounded-2xl bg-beige p-6">
+              <div class="flex items-start justify-between">
+                <span class="text-sm font-bold text-teal"> 03 </span>
+
+                <span class="text-xs"> READ </span>
+              </div>
+
+              <div class="mt-12">
+                <h3 class="text-3xl font-bold">Manga</h3>
+
+                <p class="mt-3 text-sm leading-6">
+                  Chapter yang belum selesai dan cerita yang ingin terus kamu
+                  ikuti.
+                </p>
+              </div>
+            </article>
+
+            <!-- Light Novel -->
+            <article class="rounded-2xl bg-teal p-6 text-white-soft">
+              <div class="flex items-start justify-between">
+                <span class="text-sm font-bold text-sky"> 04 </span>
+
+                <span class="text-xs"> READ </span>
+              </div>
+
+              <div class="mt-12">
+                <h3 class="text-3xl font-bold">Light Novel</h3>
+
+                <p class="mt-3 text-sm leading-6">
+                  Dunia cerita yang lebih panjang untuk dibaca dengan ritme kamu
+                  sendiri.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="bg-beige">
+        <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-2">
+            <!-- Heading -->
+            <div>
+              <p class="text-sm font-bold uppercase text-teal">
+                About FlipPlay
+              </p>
+
+              <h2 class="mt-4 text-5xl font-bold leading-tight sm:text-6xl">
+                Less searching. More stories.
+              </h2>
+            </div>
+
+            <!-- Description -->
+            <div>
+              <p class="text-base leading-7">
+                FlipPlay dirancang sebagai ruang hiburan digital yang
+                menggabungkan streaming video dan digital reading dalam satu
+                pengalaman.
+              </p>
+
+              <p class="mt-6 text-base leading-7">
+                Tidak perlu berpindah-pindah tempat hanya karena ingin
+                melanjutkan cerita yang sama. Satu platform untuk berbagai cara
+                menikmati cerita.
+              </p>
+
+              <a
+                href="#contact"
+                class="mt-8 inline-block rounded-full bg-navy px-6 py-3 font-bold text-white-soft hover:bg-teal"
+              >
+                Get in touch
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="bg-navy">
+        <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-2">
+            <!-- Contact Text -->
+            <div>
+              <p class="text-sm font-bold uppercase text-sky">Contact</p>
+
+              <h2
+                class="mt-4 text-5xl font-bold leading-tight text-white-soft sm:text-6xl"
+              >
+                Tell us what you want to see.
+              </h2>
+
+              <p class="mt-6 max-w-md text-base leading-7 text-white-soft">
+                FlipPlay masih berada pada tahap awal. Masukan dari calon
+                pengguna menjadi bagian dari proses pengembangannya.
+              </p>
+            </div>
+
+            <!-- Contact Form -->
+            <form
+              id="contact-form"
+              novalidate
+              class="rounded-2xl bg-white-soft p-6 sm:p-8"
+            >
+              <!-- Name + Email -->
+              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="mb-2 block text-sm font-semibold">
+                    Nama
+                  </label>
+
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Nama kamu"
+                    class="w-full rounded-xl border bg-beige px-4 py-3 outline-none focus:border-teal"
+                  />
+                </div>
+
+                <div>
+                  <label for="email" class="mb-2 block text-sm font-semibold">
+                    Email
+                  </label>
+
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="email@example.com"
+                    class="w-full rounded-xl border bg-beige px-4 py-3 outline-none focus:border-teal"
+                  />
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="mt-6">
+                <label for="message" class="mb-2 block text-sm font-semibold">
+                  Pesan
+                </label>
+
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Tulis pesan kamu..."
+                  class="w-full resize-none rounded-xl border bg-beige px-4 py-3 outline-none focus:border-teal"
+                ></textarea>
+              </div>
+              <p
+                id="form-message"
+                class="mt-4 text-sm font-semibold"
+                aria-live="polite"
+              ></p>
+              <!-- Submit -->
+              <button
+                type="submit"
+                class="mt-6 rounded-full bg-navy px-7 py-3 font-bold text-white-soft hover:bg-teal"
+              >
+                Send message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer class="border-t bg-white-soft">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between"
+      >
+        <!-- Brand -->
+        <div>
+          <p class="text-xl font-bold">
+            Flip<span class="text-teal">Play</span>
+          </p>
+
+          <p class="mt-1 text-sm">One place for every story.</p>
+        </div>
+
+        <!-- Footer Navigation -->
+        <nav class="flex flex-wrap gap-5 text-sm">
+          <a href="#home" class="hover:text-teal"> Home </a>
+
+          <a href="#discover" class="hover:text-teal"> Discover </a>
+
+          <a href="#categories" class="hover:text-teal"> Categories </a>
+
+          <a href="#about" class="hover:text-teal"> About </a>
+
+          <a href="#contact" class="hover:text-teal"> Contact </a>
+        </nav>
+
+        <!-- Copyright -->
+        <p class="text-sm">© 2026 FlipPlay</p>
+      </div>
+    </footer>
+  </body>
+</html>

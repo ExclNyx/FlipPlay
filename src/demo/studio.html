@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Studio · FlipPlay</title>
+  <link rel="stylesheet" href="../output.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body id="studio">
+<header>
+  <nav>
+    <a class="brand" href="./">Flip<span>Play</span></a>
+    <a href="./">Katalog</a>
+    <button id="logout" hidden>Keluar</button>
+  </nav>
+</header>
+<p id="access-status" aria-live="polite">Memeriksa akses Creator Studio…</p>
+<main hidden>
+  <h1>Creator <em>Studio</em></h1>
+  <p role="status"></p>
+  <form novalidate>
+    <h2>Konten baru</h2>
+    <label>Judul
+      <input name="title" type="text" required>
+      <small id="title-error"></small>
+    </label>
+    <label>Jenis
+      <select name="type" required>
+        <option value="">Pilih jenis</option>
+        <option value="anime">Anime</option>
+        <option value="drama">Drama</option>
+        <option value="manga">Manga</option>
+        <option value="light_novel">Light novel</option>
+      </select>
+      <small id="type-error"></small>
+    </label>
+    <label>Genre
+      <input name="genre" type="text" placeholder="Misalnya Fantasi" required>
+      <small id="genre-error"></small>
+    </label>
+    <label>Sampul <span>(opsional)</span>
+      <input name="cover_file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-hint cover_file-error">
+      <span id="cover-hint">JPG, PNG atau WebP hingga 10 MB</span>
+      <small id="cover_file-error"></small>
+    </label>
+    <button>Tambahkan ke katalog</button>
+  </form>
+  <section aria-labelledby="list-title">
+    <h2 id="list-title">Daftar konten <span id="total" aria-live="polite"></span></h2>
+    <div id="catalog"></div>
+  </section>
+</main>
+</body>
+</html>

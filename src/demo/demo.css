@@ -1,0 +1,246 @@
+[hidden] { display: none !important; }
+
+:root {
+  --espresso: #35231d;
+  --coffee: #744229;
+  --caramel: #93542f;
+  --cream: #faf7f1;
+  --paper: #fffcf7;
+  --muted: #705e53;
+  --line: #ddcfc0;
+  --error: #973826;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+body {
+  background: var(--cream);
+  color: var(--espresso);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header { background: var(--espresso); color: var(--cream); }
+nav, main, #access-status {
+  width: min(74rem, 100% - clamp(2rem, 8vw, 7rem));
+  margin-inline: auto;
+}
+nav, nav a, form p { display: flex; align-items: center; }
+nav {
+  min-height: 4.5rem;
+  gap: clamp(.5rem, 2vw, 1.5rem);
+  flex-wrap: wrap;
+  padding-block: .75rem;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.brand {
+  margin-right: auto;
+  font-size: 1.625rem;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+.brand span { color: #edc29d; }
+nav[aria-busy]::before {
+  content: "Memeriksa akses…";
+  order: 1;
+  font-size: .8125rem;
+  font-weight: 400;
+}
+#logout { order: 2; }
+button, a, select, input::file-selector-button { cursor: pointer; }
+button, a { min-height: 44px; }
+button, #login-link {
+  padding: .625rem 1.25rem;
+  border-radius: .5rem;
+  font-weight: 600;
+  background: var(--coffee);
+  color: white;
+}
+button:hover { background: var(--espresso); }
+#login-link { color: var(--espresso); background: #edcbab; }
+#login-link:hover { background: var(--cream); }
+#logout { color: inherit; background: transparent; border: 1px solid #a38b79; }
+#logout:hover { background: #594036; }
+nav a:not(#login-link):hover { color: #edcbab; text-decoration: underline; text-underline-offset: .25em; }
+button:enabled:hover, #login-link:hover { box-shadow: inset 0 -2px #38211545; }
+button:enabled:active, a:active { transform: translateY(1px); }
+button:disabled { opacity: .65; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px; }
+nav :focus-visible { outline-color: #edcbab; }
+
+main, #access-status { padding-block: clamp(1.5rem, 3vw, 2.5rem) 4rem; }
+h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
+h1 {
+  font: 500 clamp(2rem, 4.5vw, 3.25rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+  margin-bottom: 1.5rem;
+}
+em { color: var(--caramel); }
+h2, h3 { font-size: 1.375rem; font-weight: 650; letter-spacing: -.025em; }
+[role=status]:not(:empty) {
+  padding: .75rem 1rem;
+  margin-bottom: 1.25rem;
+  background: #f2e6d7;
+  border-left: 3px solid var(--caramel);
+  overflow-wrap: anywhere;
+}
+
+/* Katalog dan daftar Studio */
+.heading, #list-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #bfab99;
+}
+.heading h1 { margin: 0; }
+#total { color: var(--muted); font: 500 .9375rem/1.4 "Segoe UI", sans-serif; letter-spacing: 0; }
+#catalog:not(:has(article)) { padding-block: 1.5rem; color: var(--muted); }
+#catalog[aria-busy] { min-height: 14rem; }
+#home [role=status]:not(:empty) { margin: 1rem 0 0; }
+#home #catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.75rem, 3vw, 3rem);
+}
+@media (min-width: 72rem) {
+  #home #catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+article {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.125rem;
+  border-bottom: 1px solid var(--line);
+}
+.cover {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  flex: 0 0 4.75rem;
+  aspect-ratio: 3/4;
+  border-radius: .2rem .45rem .45rem .2rem;
+  background: #ead4bd;
+  color: #714127;
+  font: italic 1.625rem var(--serif);
+  overflow: hidden;
+  box-shadow: inset 1px 0 #47240d24, inset 5px 0 #47240d12, 0 2px 3px #49271712;
+}
+.cover:not(:has(img)) { outline: 1px solid color-mix(in srgb, currentColor 26%, transparent); outline-offset: -6px; }
+.cover[data-type=manga] { background: #754933; color: #ffead1; }
+.cover[data-type=drama] { background: #e4c4b3; color: #5e382a; }
+.cover[data-type=light_novel] { background: #5b4537; color: #ffe1be; }
+.cover img { width: 100%; height: 100%; object-fit: contain; background: white; }
+article div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+article small {
+  display: block;
+  color: var(--caramel);
+  font-size: .8125rem;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+article :is(h2, h3) { margin-block: .25rem; font-size: 1.1875rem; line-height: 1.3; text-wrap: pretty; }
+article p { color: var(--muted); font-size: .9375rem; line-height: 1.4; }
+
+/* Form akun dan konten */
+#login main, #register main, #studio form {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+#login main, #register main {
+  max-width: 28rem;
+  margin-block: clamp(1.5rem, 8vh, 5rem);
+}
+:is(#login, #register) h1 { font-size: clamp(1.875rem, 7vw, 2.375rem); margin-bottom: 1.5rem; }
+form { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+label { min-width: 0; font-size: .9375rem; font-weight: 600; }
+input, select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  background: white;
+  margin-top: .375rem;
+  padding: .625rem .75rem;
+  border: 1px solid #aa9380;
+  border-radius: .5rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+input:hover, select:hover { border-color: var(--coffee); }
+input::placeholder { color: var(--muted); }
+input:focus-visible, select:focus-visible { outline-width: 2px; outline-offset: 1px; }
+input[type=file] { padding: 0; font-size: .875rem; text-overflow: ellipsis; }
+input::file-selector-button {
+  background: #edddcc;
+  padding-inline: .75rem;
+  min-height: 44px;
+  margin-right: .5rem;
+  font-weight: 600;
+}
+input:hover::file-selector-button { background: #e4c9ae; }
+label span, label small { font-size: .8125rem; font-weight: 400; color: var(--muted); }
+label small:not(:empty), input + span { display: block; margin-top: .375rem; }
+label small:not(:empty) { color: var(--error); }
+[aria-invalid] { border-color: var(--error); }
+form button { min-height: 48px; margin-top: .25rem; }
+form p { justify-content: center; font-size: .9375rem; color: var(--muted); gap: .375rem; }
+form a { display: inline-flex; align-items: center; font-weight: 650; color: var(--coffee); text-decoration: underline; text-underline-offset: .2em; }
+form a:hover { color: var(--espresso); text-decoration-thickness: 2px; }
+
+/* Creator Studio */
+#studio main {
+  display: grid;
+  grid-template-columns: minmax(20rem, 2fr) minmax(0, 3.3fr);
+  column-gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+#studio h1, #studio [role=status] { grid-column: 1 / -1; }
+#studio form { min-width: 0; }
+#list-title { margin-top: .25rem; padding-bottom: 1rem; }
+#studio article { padding-block: .75rem; gap: 1rem; }
+#studio .cover { flex-basis: 3.375rem; font-size: 1.1875rem; }
+#studio h3 { font-size: 1.125rem; }
+article button { background: transparent; color: var(--error); padding-inline: .875rem; font-size: .875rem; border: 1px solid #dcc4b9; }
+article button:hover { background: #f4e2d7; }
+
+@media (min-height: 36rem) {
+  header { position: sticky; top: 0; z-index: 1; }
+  html { scroll-padding-top: 6rem; }
+}
+@media (min-width: 51rem) and (min-height: 44rem) {
+  #studio form { position: sticky; top: 6rem; }
+  #studio form:has([aria-invalid]) { position: static; }
+}
+@media (min-width: 40rem) and (max-width: 50rem), (min-width: 67rem) {
+  #studio form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #studio form > :not(label:has(select, [name=genre])) { grid-column: 1 / -1; }
+}
+@media (max-width: 50rem) {
+  #studio main { grid-template-columns: minmax(0, 1fr); }
+  #studio form { margin-bottom: 2rem; }
+  #list-title { margin-top: 0; }
+  article { gap: 1rem; padding-block: 1rem; }
+  .cover { flex-basis: 4.125rem; font-size: 1.375rem; }
+}
+@media (max-width: 42rem) {
+  #home #catalog { grid-template-columns: minmax(0, 1fr); }
+  .heading { padding-bottom: 1rem; }
+  article h2 { font-size: 1.125rem; }
+  #total { font-size: .875rem; }
+}
+@media (max-width: 26rem) {
+  nav { font-size: .875rem; min-height: 4rem; padding-block: .5rem; }
+  .brand { font-size: 1.3125rem; }
+  #logout { padding-inline: .625rem; }
+  #studio article { gap: .625rem; }
+  #studio .cover { flex-basis: 3rem; font-size: 1.125rem; }
+  #studio h3 { font-size: 1rem; }
+  article button { padding-inline: .375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
